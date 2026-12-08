@@ -1,122 +1,124 @@
 <div align="center">
 
-# 🎵 IAPLAY Studio — Estúdio de Música & IA Neural Independente
+# 🎵 IAPLAY Studio — Estúdio de Música & IA Neural Independente (Versão Standalone)
 
-**Composição lírica avançada, engenharia de prompts Suno/Udio/Mureka e geração musical neural local com YuE2 3B e SheetSage2.**
+**Composição lírica avançada, engenharia de prompts Suno/Udio/Mureka e geração musical neural local com YuE2 3B e SheetSage2.**  
+*100% autônomo e independente — Não precisa do Pinokio nem de nenhuma ferramenta intermediária.*
 
-[![Download no Pinokio](https://img.shields.io/badge/Download_no_Pinokio-1--Click-orange?style=for-the-badge&logo=electron)](https://pinokio.co/apps/github-com-ia-play-compositor-musical-iaplay)
-[![Pinokio Compatible](https://img.shields.io/badge/Pinokio-Ready-blue?style=for-the-badge&logo=electron)](https://pinokio.co/apps/github-com-ia-play-compositor-musical-iaplay)
-[![YuE2 3B](https://img.shields.io/badge/Engine-YuE2_3B_Neural-purple?style=for-the-badge)](https://github.com/IA-Play/compositor-musical-iaplay)
-[![SheetSage2](https://img.shields.io/badge/Transcription-SheetSage2_MERT-green?style=for-the-badge)](https://github.com/IA-Play/compositor-musical-iaplay)
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react)](https://reactjs.org/)
-[![Vite](https://img.shields.io/badge/Vite-7.0-646CFF?style=for-the-badge&logo=vite)](https://vitejs.dev/)
-[![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-IaPlay--compositor--musical--sem--pinokio-181717?style=for-the-badge&logo=github)](https://github.com/IA-Play/IaPlay-compositor-musical-sem-pinokio)
+[![Instalação Rápida](https://img.shields.io/badge/Instalação-1--Clique_Windows-brightgreen?style=for-the-badge&logo=windows)](https://github.com/IA-Play/IaPlay-compositor-musical-sem-pinokio)
+[![YuE2 3B](https://img.shields.io/badge/Engine-YuE2_3B_Neural-purple?style=for-the-badge)](https://github.com/IA-Play/IaPlay-compositor-musical-sem-pinokio)
+[![SheetSage2](https://img.shields.io/badge/Transcrição-SheetSage2_MERT-blue?style=for-the-badge)](https://github.com/IA-Play/IaPlay-compositor-musical-sem-pinokio)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-7.3-646CFF?style=for-the-badge&logo=vite)](https://vitejs.dev/)
 
-[⚡ Baixar no Pinokio](https://pinokio.co/apps/github-com-ia-play-compositor-musical-iaplay) • [Novidades v3.5.0](#-novidades-da-versão-350) • [Funcionalidades](#-principais-funcionalidades) • [Motor YuE2 Local](#-motor-neural-local-yue2--sheetsage2) • [API](#-documentação-da-api)
+[🚀 Instalação Rápida](#-instalação-rápida-em-1-clique) • [▶️ Como Iniciar](#-como-iniciar) • [✨ Principais Funcionalidades](#-principais-funcionalidades) • [📸 Tour Visual & Screenshots](#-galeria-visual--tour-pelas-ferramentas) • [⚡ Síntese Neural YuE2](#-fluxo-de-geração-musical-neural-yue2-3b) • [📡 API Local](#-documentação-da-api-local)
 
 </div>
 
 ---
 
-## 📖 Sobre o IAPLAY Studio
+## 📖 O que é o IAPLAY Studio Standalone?
 
-O **IAPLAY Studio** é uma estação de trabalho de áudio e inteligência artificial completa:
-1. **Copiloto Lírico e de Prompts:** Gera letras estruturadas com metatags precisas (`[Verse]`, `[Chorus]`, `[Bridge]`, etc.) e prompts de estilo de alta fidelidade calibrados para Suno, Udio e Mureka.
+O **IAPLAY Studio Standalone** é uma estação de trabalho de áudio (DAW assistida por IA) completa, projetada para compositores, músicos, produtores e criadores de conteúdo que desejam a máxima liberdade e privacidade, **rodando diretamente no seu próprio computador sem depender de plataformas de terceiros**:
+
+1. **Copiloto Lírico e Engenharia de Prompts de Elite:** Gera letras estruturadas com metatags precisas (`[Verse]`, `[Chorus]`, `[Bridge]`, etc.) e prompts de estilo de alta fidelidade calibrados para Suno AI, Udio e Mureka.
 2. **Geração Musical Neural Local (YuE2 3B):** Gera músicas completas (vocais + instrumental) em alta resolução diretamente na sua placa de vídeo (NVIDIA CUDA), de forma 100% gratuita, privada e ilimitada.
 3. **Criação de Covers & Transcrição (SheetSage2):** Carregue um áudio de referência (.mp3, .wav, .m4a) para extrair harmonia e melodia guia automaticamente.
-4. **Humanizador de Áudio & Anti-Detecção:** Remove artefatos de IA, normaliza dinâmica e limpa assinaturas para distribuição em plataformas.
-5. **Duração Expandida:** Geração de até 10 minutos (600 segundos) de música contínua.
+4. **Humanizador de Áudio & Anti-Detecção de IA:** Remove artefatos de IA, normaliza dinâmica e limpa assinaturas sintéticas para distribuição comercial em plataformas de streaming (Spotify, YouTube, Apple Music).
+5. **Duração Expandida:** Geração de até 10 minutos (600 segundos) de música contínua na sua GPU.
+6. **Autonomia Total:** Não necessita de Pinokio, Docker ou configurações complicadas. Um arquivo `.bat` resolve tudo.
+
+---
+
+## 💻 Requisitos do Sistema
+
+- **Sistema Operacional:** Windows 10 ou Windows 11 (64-bit) / Linux (Ubuntu/Debian) / macOS.
+- **Node.js:** Versão 18+ (LTS recomendada). [Baixar Node.js](https://nodejs.org/)
+- **Python:** Versão 3.10 ou 3.11. [Baixar Python](https://python.org/) *(Lembre-se de marcar a opção "Add Python to PATH" durante a instalação)*.
+- **Placa de Vídeo (Para IA local):**
+  - **Recomendado:** Placa de vídeo dedicada NVIDIA GeForce/RTX (6 GB+ VRAM com suporte a CUDA) ou AMD Radeon (DirectML no Windows e ROCm no Linux).
+  - **Mínimo:** 16 GB de RAM caso opte por rodar em modo CPU.
 
 ---
 
 ## 🚀 Novidades da Versão 3.5.1 (30/10/2026)
 
-- 🔄 **Fim do Loop de Reinstalação no Pinokio:**
-  - O arquivo `pinokio.js` agora inspeciona de forma resiliente tanto a existência do marcador local `.installed` quanto a integridade do ambiente virtual (`env`) e dependências (`node_modules`/`dist`).
-  - O aplicativo inicia imediatamente ao clicar no card, sem jamais forçar nova instalação em ambientes já configurados.
-- ⚡ **Compatibilidade Completa com o Cache do Pinokio (CommonJS):**
-  - Migração de `pinokio.js` e `torch.js` para a especificação CommonJS (`module.exports`). Isso impede que o runtime do Electron retenha o menu de instalação em memória e garante reatividade instantânea dos botões de controle ("Iniciar IAPLAY", "Abrir IAPLAY Studio" e "Terminal").
-- 🛠️ **Correção Crítica no Instalador de Dependências do Windows:**
-  - Adicionadas as aspas protetoras obrigatórias nos comandos de shell (`"typing-extensions>=4.10.0"`), eliminando falhas silenciosas de redirecionamento que abortavam o instalador no meio do processo.
-- 🧹 **Remoção de Scripts de Anúncios Externos no Ambiente Local:**
-  - Removidos completamente os scripts de auto-ads do Google AdSense dos arquivos HTML do desktop/local, acabando com a abertura indesejada de múltiplas abas no navegador (`ep2.adtrafficquality.google.com` e `googleads`).
-- 🔴🟢 **Compatibilidade Total de Hardware (NVIDIA CUDA & AMD Radeon):**
-  - Suporte nativo e otimizado para placas **NVIDIA GeForce/RTX** (CUDA) e **AMD Radeon** (DirectML no Windows e ROCm no Linux), com testes e validação completa dos ~5.5 GB de pesos neurais oficiais em ckpts/.
+- ⚡ **Estabilidade e Performance Aprimoradas:**
+  - Sincronização completa de todos os módulos de geração lírica, regras de seção (100+ técnicas vocais) e engenharia de prompts calibrados para Suno AI, Udio e Mureka.
+- 🔴🟢 **Suporte de Hardware e Camada de Aceleração YuE2:**
+  - Otimizações no motor neural local YuE2 3B e SheetSage2 (~5.5 GB de pesos em `ckpts/`) com aceleração nativa via NVIDIA GeForce/RTX (CUDA), AMD Radeon (DirectML no Windows e ROCm no Linux) e modo CPU.
+- 🌐 **Ecossistema Multilíngue Integrado (PT / EN / ES):**
+  - Interface do estúdio 100% traduzida em 3 idiomas com sistema de fallback resiliente.
+- 🧹 **Navegação Limpa e Segura (Sem Anúncios):**
+  - Versão standalone totalmente livre de códigos de anúncios externos ou verificadores de tráfego, garantindo abertura rápida e em aba única no navegador.
+- 📰 **Post de Atualização no Blog Interno:**
+  - O estúdio agora exibe o post oficial de lançamento da versão 3.5.1 na aba de notícias com o changelog detalhado.
 
 ---
 
-## 🚀 Novidades da Versão 3.5.0
+## 🚀 Instalação Rápida (Em 1 Clique)
 
-- 📦 **Instalação Modular Inteligente (Escolha entre Modo Completo ou Modo Leve):**
-  - Agora você escolhe no momento da instalação (tanto pelo **Pinokio** quanto pelo **`instalar.bat` Standalone**) qual pacote deseja instalar:
-    - **Modo Completo (~6 GB):** Instala o Criador de Letras/Prompts + Estúdio Musical Local **YuE2 3B & SheetSage2**.
-    - **Modo Leve / Rápido (Sem baixar 6 GB):** Instala em poucos segundos apenas o **Criador de Letras e Engenharia de Prompts (Suno, Udio, Mureka)**. Caso queira gerar músicas localmente no futuro, você pode baixar o YuE2 a qualquer momento com 1 clique pelo menu ou dentro do próprio aplicativo!
-- 🔴🟢 **Suporte Oficial a Placas de Vídeo AMD Radeon (DirectML & ROCm) + NVIDIA CUDA + CPU:**
-  - Nova camada de compatibilidade de hardware (`server/gpu_compat.py`) que detecta automaticamente placas **AMD Radeon RX/Vega** (via DirectML no Windows e ROCm/HIP no Linux), **NVIDIA GeForce/RTX** (CUDA), **Apple Silicon** (MPS) e **CPU**.
-  - Patches profundos no motor `wgp.py`, `nanovllm`, `yue2` e `SheetSage2` para substituir chamadas exclusivas de CUDA por alocação multi-dispositivo dinâmica e segura, exibindo o badge da sua GPU diretamente no cabeçalho do Estúdio YuE2.
-- 🌐 **Suporte Multilíngue Completo (Português, Inglês e Espanhol):**
-  - Todo o IAPLAY Studio agora opera nativamente em 3 idiomas: Editor de composição, tags, seletor de motores, painel de regras de seção, modais, configurações e centro de produção YuE2.
-  - Sistema de fallback multinível em cascata (`Idioma Selecionado -> PT -> EN -> Chave`), garantindo interface limpa e sem textos crus mesmo em transições de rede.
-- ⏳ **Feedback Dinâmico de Hardware & Carregamento de Tensores:**
-  - Banners amigáveis e explicativos alertando o usuário enquanto os pesos neurais estão sendo alocados na memória (GPU/RAM), tanto para o Ollama quanto para o YuE2.
-- 🦙 **Seletores Dinâmicos de Modelos Locais & Nuvem:**
-  - Detecção automática e listagem em tempo real de modelos baixados no Ollama, com troca rápida em 1 clique.
-  - Seletor de modelos da NVIDIA NIM Cloud gratuita com descrições detalhadas de cada inteligência.
-- 🐛 **Auditoria Geral e Correção de Bugs:**
-  - Padronização dos modais nativos (`ModalProvider`) no Dashboard e Editor de Texto Rico, evitando bloqueios de promessa ao fechar alertas pelo fundo.
-  - Correção do rastreamento de alterações não salvas (`isDirty`) ao alternar entre diferentes projetos.
-  - Navegação fluida com tecla `Enter` nas etapas do Wizard de Criação.
+### No Windows:
+1. Baixe o projeto pelo botão **Code > Download ZIP** no GitHub:  
+   👉 **[Baixar ZIP do IAPLAY Standalone](https://github.com/IA-Play/IaPlay-compositor-musical-sem-pinokio/archive/refs/heads/main.zip)**  
+   *(Ou clone via terminal: `git clone https://github.com/IA-Play/IaPlay-compositor-musical-sem-pinokio.git`)*
+2. Extraia o conteúdo do ZIP para uma pasta de sua preferência no seu computador.
+3. Dê **dois cliques** no arquivo:
+   ```
+   iniciar.bat
+   ```
+   *(Na primeira execução, ele detectará automaticamente que é uma instalação limpa, criará o ambiente virtual Python `env`, instalará todas as dependências com aceleração NVIDIA CUDA e baixará os modelos neurais YuE2 e SheetSage2 de forma automatizada)*.
 
 ---
 
-## 🚀 Novidades da Versão 3.4.0
+## ▶️ Como Iniciar no Dia a Dia
 
-- 🎤 **Novo Painel de Regras de Seção & Efeitos Vocais (100+ Técnicas):**
-  - Personalize cada seção musical (`[Verse]`, `[Chorus]`, `[Bridge]`, `[Intro]`, `[Outro]`) com precisão cirúrgica.
-  - Catálogo nativo com mais de 100 técnicas vocais categorizadas: **Drive & Rasp**, **Melismas & Riffs**, **Belting**, **Falsete**, **Vibrato**, **Portamento & Slides**, **Sustentação**, **Dinâmica**, **Articulação** e **Ad-libs cantados ( )**.
-  - As tags e diretivas são aplicadas diretamente na letra e estrutura sem perda de métrica.
-- ⚡ **Suporte a NVIDIA NIM Gratuita (Ultra-Rápido):**
-  - Integração com a API gratuita da NVIDIA Cloud com latência ultrabaixa.
-  - Modelos de ponta disponíveis: **Llama 3.1 Nemotron 70B**, **Mistral Large 2 (123B)**, **Mistral NeMo 12B**, **Mixtral 8x22B MoE** e **DeepSeek v4.1 Flash**.
-  - Proxy local dedicado para contornar qualquer restrição de CORS e garantir estabilidade.
-- 🧠 **Engenharia de Prompts de Elite com Adaptação Dinâmica:**
-  - Novo algoritmo `DYNAMIC STYLE ADAPTATION`: quando você altera o estilo musical (ex: de Rock para Pagode), o motor descarta automaticamente instrumentos anteriores e sintetiza novas notas de produção 100% autênticas do gênero alvo.
-  - Protocolo `ZERO TRUNCATION` rigoroso: preservação de 100% dos versos e palavras da letra.
-  - Injeção e validação automática de `[PROMPT_GLOBAL]` com keywords de estilo e atmosfera.
-  - Limpeza inteligente de colchetes órfãos e formatação limpa para Suno, Udio e YuE2.
-- 💾 **Persistência Confiável de Projetos:**
-  - Sincronização em tempo real entre o estado da aplicação (Zustand) e o banco local.
-  - Suporte a salvamento forçado com snapshot atualizado.
-- 🎛️ **Detecção Aprimorada do Servidor Neural:**
-  - Verificação de porta 42024 ativa para evitar inicializações duplicadas do YuE2.
+Para usar o IAPLAY a qualquer momento:
+1. Dê **dois cliques** em:
+   ```
+   iniciar.bat
+   ```
+2. O sistema iniciará o motor neural YuE2 em background na porta `42024` e abrirá seu navegador padrão automaticamente em:
+   ```
+   http://localhost:5173
+   ```
+3. Pronto! Crie letras, prompts e gere suas músicas à vontade.
+
+Para encerrar os serviços quando terminar, basta fechar a janela do CMD ou dar dois cliques em:
+```
+parar.bat
+```
 
 ---
 
 ## ✨ Principais Funcionalidades
 
-### 1. 🎛️ Motor YuE2 3B & SheetSage2 Integrado
-- **Geração Local Independente:** Motor dedicado baseado em YuE2 3B Flow Matching com inferência de alta performance em Int8/BF16.
-- **Modos de Geração:**
-  - `Texto para Música (Prompt/Lyrics)`: Geração direta a partir de letras e descrições.
-  - `Cover com Melodia + Acordes (SheetSage2)`: Transcrição neural de qualquer áudio enviado para reconstrução completa.
-  - `Cover Apenas Melodia`: Mantém a linha vocal guia e permite rearmonizar o instrumental.
-- **Duração Flexível até 10 Minutos:** Seleção por chips rápidos (`30s`, `1m`, `2m`, `3m`, `5m`, `7m`, `8m`, `10m`) ou detecção automática pelo tamanho do áudio carregado.
+### 1. 🎛️ Motor Neural YuE2 3B & SheetSage2
+- **Geração Local Independente:** Motor baseado no YuE2 3B Flow Matching com inferência de alta performance em Int8/BF16 gerenciada via MMGP 3.7.12.
+- **3 Modos de Produção:**
+  - `Direto (Áudio)`: Geração direta a partir de letras e estilo musical.
+  - `Melodia + Acordes (SheetSage2)`: Transcrição neural de qualquer música enviada para reconstrução harmônica completa.
+  - `Apenas Melodia`: Mantém a linha melódica original e permite rearmonizar o instrumental em qualquer gênero.
+- **Duração Flexível de 30s a 10 Minutos:** Seleção por botões rápidos (`30s`, `1m`, `2m`, `3m`, `5m`, `7m`, `8m`, `10m`) ou slider contínuo.
 
-### 2. 🛡️ Sistema Anti-Detecção de IA (Áudio + Letra)
-- **Ghostwriter Teoria do Caos (Lírico):** Gera letras com quebras propositais de simetria sintética, imperfeições humanas, variações de burstiness e perplexidade para contornar detectores de IA.
-- **Humanizador Espectral de Áudio:** Processamento pós-geração com leve variação microtonal, saturação harmônica analógica analítica e filtragem passa-baixas sutil que atenua artefatos de vocoders neurais.
+### 2. 🛡️ Blindagem de Sotaque Brasileiro & Anti-Detecção
+- **Sotaque Brasileiro Autêntico:** Algoritmo integrado que previne a pronúncia em português de Portugal no YuE2, injetando diretivas semânticas e fonéticas naturais do Brasil.
+- **Ghostwriter Teoria do Caos:** Gera letras com quebras propositais de métrica sintética, imperfeições humanas, variações de burstiness e perplexidade para contornar detectores de IA.
+- **Humanizador Espectral de Áudio:** Processamento pós-geração com leve variação microtonal, saturação harmônica analógica e filtragem que remove assinaturas robóticas de vocoders neurais.
 
 ### 3. 🪄 Prompts Mestres de Elite Padronizados
-- **Style Description Architect:** Sintetiza estilos em descrições ultraprecisas em inglês técnico, respeitando o limite rigoroso de até 979 caracteres para o Suno AI.
+- **Style Description Architect:** Sintetiza estilos em descrições ultraprecisas em inglês técnico, respeitando o limite rigoroso de 979 caracteres do Suno AI.
 - **Rhythm Doctor & Metric Optimizer:** Corrige métricas, prosódia e flow das letras.
 - **Sonic DNA Forensic Specialist:** Efetua engenharia reversa de artistas e bandas de referência.
 
-### 4. 🧰 Arsenal de Produção & Engenharia de Prompts
-- Configuração de instrumentos, mixagem, masterização, ambiências e estilos musicais populares (Pop, Rock, Trap, Funk BR, MPB, Pagode, Metal, Sertanejo, Gospel, etc.).
+### 4. 🧰 Arsenal de Produção & Mais de 100 Técnicas Vocais
+- Personalize cada seção musical (`[Verse]`, `[Chorus]`, `[Bridge]`, `[Intro]`, `[Outro]`) com técnicas vocais cirúrgicas: **Drive & Rasp**, **Melismas**, **Belting**, **Falsete**, **Vibrato**, **Portamento**, **Ad-libs cantados** e muito mais.
 
 ---
 
-## 📸 Galeria Visual & Tour pelas Ferramentas (Screenshots)
+## 📸 Galeria Visual & Tour pelas Ferramentas
 
 ### 🎵 1. Editor de Composição & Painel Neural Completo
 *Editor lírico com metatags, controle de emoção/estilo, prompt estruturado e acionamento direto do motor neural YuE2.*
@@ -140,8 +142,8 @@ O **IAPLAY Studio** é uma estação de trabalho de áudio e inteligência artif
 *Gerenciamento visual rápido de todos os seus projetos musicais, letras e histórico de versões.*
 ![Centro de Comando](docs/screenshots/dashboard.png)
 
-### 🧠 6. Configuração de IA Híbrida & Ollama Local (Pinokio)
-*Conexão com Gemini na nuvem ou modelos 100% locais, gratuitos e privados via Ollama (Gemma 2, Llama 3).*
+### 🧠 6. Configuração de IA Híbrida & Modelos Locais (Ollama / Gemini / NVIDIA NIM)
+*Conexão com Gemini na nuvem, NVIDIA NIM Cloud ou modelos 100% locais e gratuitos via Ollama.*
 ![Configuração de IA](docs/screenshots/settings.png)
 
 ### ⚙️ 7. Painel Administrativo de Prompts Mestres
@@ -150,10 +152,10 @@ O **IAPLAY Studio** é uma estação de trabalho de áudio e inteligência artif
 
 ---
 
-## ⚡ Fluxo de Geração Musical Neural YuE2 3B (Direto no App)
+## ⚡ Fluxo de Geração Musical Neural YuE2 3B
 
 ### 1. Síntese Semântica de Áudio (Tokens YuE2 3B)
-*Geração e monitoramento de tokens acústicos com contagem em tempo real e tempo decorrido.*
+*Geração e monitoramento de tokens acústicos com contagem em tempo real e barra de progresso.*
 ![Síntese Semântica YuE2](docs/screenshots/yue2_generation_tokens.png)
 
 ### 2. Decodificação Neural Acústica
@@ -164,102 +166,29 @@ O **IAPLAY Studio** é uma estação de trabalho de áudio e inteligência artif
 *Áudio gerado diretamente no app, com corte de artefatos de IA, player integrado e download de WAV Master 48kHz.*
 ![Música Concluída YuE2](docs/screenshots/yue2_generation_finished.png)
 
-
-
 ---
 
-## ⚡ Instalação em 1-Clique via Pinokio
-
-Você pode instalar o IAPLAY Studio diretamente em 1 clique pelo navegador ou pelo próprio Pinokio:
-
-👉 **[Abrir e Baixar no Pinokio (1-Click Install)](https://pinokio.co/apps/github-com-ia-play-compositor-musical-iaplay)**
-
-Ou manualmente dentro do app:
-1. Abra o **Pinokio**.
-2. Clique em **Discover** ou **Download** e cole:
-   ```
-   https://pinokio.co/apps/github-com-ia-play-compositor-musical-iaplay
-   ```
-   *(ou a URL do repositório: `https://github.com/IA-Play/compositor-musical-iaplay`)*
-3. Clique em **Instalar / Reinstalar**:
-   - O Pinokio instalará as dependências do Node.js, configurará o ambiente Python virtual com PyTorch CUDA e todas as bibliotecas necessárias.
-4. Clique em **Baixar Modelos YuE2**:
-   - Baixa com 1 clique os pesos neurais oficiais do YuE2 3B e SheetSage2 (~6 GB) diretamente do Hugging Face para a pasta local `ckpts/`.
-5. Clique em **Iniciar IAPLAY**:
-   - O servidor neural do YuE2 e a interface WebUI abrirão automaticamente!
-
----
-
-## 🚀 Instalação Manual (Linha de Comando)
-
-### Pré-requisitos
-- **Node.js** (v18+)
-- **Python** (3.10 ou 3.11) com suporte a CUDA 12.x / 13.x
-- **GPU NVIDIA** com pelo menos 8 GB VRAM recomendados
-
-```bash
-# 1. Clonar repositório
-git clone https://github.com/IA-Play/compositor-musical-iaplay.git
-cd compositor-musical-iaplay
-
-# 2. Instalar dependências da WebUI
-npm install
-npm run build
-
-# 3. Configurar ambiente Python
-python -m venv env
-.\env\Scripts\activate
-pip install -r server/requirements.txt
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
-
-# 4. Baixar pesos dos modelos YuE2 3B e SheetSage2
-python server/download_models.py
-
-# 5. Iniciar servidores
-# Terminal 1 (Servidor YuE2):
-python server/yue_server.py --port 42024 --host 127.0.0.1
-
-# Terminal 2 (Interface Vite):
-npm run dev -- --host 127.0.0.1 --port 5173
-```
-
----
-
-## 🔌 Documentação da API
+## 📡 Documentação da API Local
 
 O servidor neural do IAPLAY expõe endpoints REST na porta `42024`:
 
 ### 1. Status do Servidor e Modelos
-- **GET** `/api/v1/health`
-- **GET** `/api/v1/models_status`
+- **GET** `http://127.0.0.1:42024/api/v1/health`
+- **GET** `http://127.0.0.1:42024/api/v1/models_status`
 
 ### 2. Geração Musical
-- **POST** `/api/v1/generate`
-
-#### Exemplo em cURL:
-```bash
-curl -X POST http://127.0.0.1:42024/api/v1/generate \
-  -H "Content-Type: application/json" \
-  -d '{
-    "lyrics": "[Verse]\nAcordei cedo com o sol na janela\nLembrando daquele café com ela\n\n[Chorus]\nO tempo corre e eu fico aqui\nBuscando motivos pra sorrir",
-    "genre": "Acoustic Pop Rock, driving rhythm, warm acoustic guitar, emotive male vocals",
-    "prompt_structure": "",
-    "duration": 180,
-    "humanize_anti_ai": true,
-    "mode": 2
-  }'
-```
+- **POST** `http://127.0.0.1:42024/api/v1/generate`
 
 #### Exemplo em Python:
 ```python
 import requests
 
 payload = {
-    "lyrics": "[Verse]\nCaminhando sob a chuva fina\n\n[Chorus]\nMinh'alma canta a melodia",
-    "genre": "Modern worship ballad, melodic piano, cinematic pads, expressive lead vocal",
-    "duration": 300,
+    "lyrics": "[Verse]\nAcordei cedo com o sol na janela\nLembrando daquele café com ela\n\n[Chorus]\nO tempo corre e eu fico aqui\nBuscando motivos pra sorrir",
+    "genre": "Acoustic Pop Rock, driving rhythm, warm acoustic guitar, emotive male vocals",
+    "duration": 180,
     "humanize_anti_ai": True,
-    "mode": 2  # 2: Text to Song, 0: Melodia + Acordes, 1: Apenas Melodia
+    "mode": 2  # 2: Áudio Direto, 0: Melodia + Acordes, 1: Apenas Melodia
 }
 
 response = requests.post("http://127.0.0.1:42024/api/v1/generate", json=payload)
@@ -267,54 +196,23 @@ data = response.json()
 print("Job ID:", data["job_id"])
 ```
 
-#### Exemplo em JavaScript:
-```javascript
-const res = await fetch("http://127.0.0.1:42024/api/v1/generate", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({
-    lyrics: "[Verse]\nNoites claras de verão\n\n[Chorus]\nO som da nossa canção",
-    genre: "Indie Pop, clean guitars, dreamy synths",
-    duration: 120,
-    humanize_anti_ai: true,
-    mode: 2
-  })
-});
-const data = await res.json();
-console.log("Status da geração:", data.status, "ID:", data.job_id);
-```
-
-### 3. Upload de Áudio para Cover
-- **POST** `/api/v1/upload_audio` (form-data: `file=@audio.mp3`)
-
----
-
-## 📁 Estrutura do Projeto
-
-```
-compositor-musical-iaplay/
-├── pinokio.js            # Menu e automações do Pinokio
-├── pinokio.json          # Metadados e links do aplicativo
-├── install.json          # Script de instalação do Pinokio (Node + Python + Torch)
-├── start.json            # Script de inicialização do servidor e abertura da WebUI
-├── download_models.json  # 1-Clique download dos pesos YuE2 3B e SheetSage2
-├── update.json           # Atualizador de código e dependências
-├── reset.json            # Limpeza e reset de caches
-├── torch.js              # Instalador inteligente de PyTorch com aceleração CUDA
-├── server/               # Servidor dedicado FastAPI do motor YuE2
-│   ├── yue_server.py     # Endpoints de geração, download e transcrição
-│   ├── audio_humanizer.py# Filtro espectral anti-detecção de IA
-│   ├── download_models.py# Download automático do Hugging Face
-│   └── requirements.txt  # Dependências Python
-├── engine/               # Motor neural YuE2 3B independente (wgp)
-├── src/                  # Código-fonte React / TypeScript da WebUI
-├── public/               # Ícones, manifesto e arquivos estáticos
-└── ckpts/                # Pesos neurais (gerenciado automaticamente)
+#### Exemplo em cURL:
+```bash
+curl -X POST http://127.0.0.1:42024/api/v1/generate \
+  -H "Content-Type: application/json" \
+  -d '{
+    "lyrics": "[Verse]\nLuzes da cidade na noite de verão\n\n[Chorus]\nO som da batida no meu coração",
+    "genre": "Synthpop, electronic bass, shimmering synthesizers, bright vocals",
+    "duration": 120,
+    "humanize_anti_ai": true,
+    "mode": 2
+  }'
 ```
 
 ---
 
-## 📄 Licença
+<div align="center">
 
-Distribuído sob licença MIT. Consulte `LICENSE` para mais informações.
-Desenvolvido com carinho pela equipe **IA-Play**.
+Desenvolvido com carinho pela equipe **IA-Play** • Revolucionando a composição musical com Inteligência Artificial.
+
+</div>

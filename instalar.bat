@@ -1,39 +1,24 @@
 @echo off
-title IAPLAY Studio - Instalador Modular (NVIDIA / AMD / CPU)
+title IAPLAY Studio - Instalador
 chcp 65001 >nul
-set PYTHONIOENCODING=utf-8
-set PYTHONUTF8=1
 
 echo ====================================================================
-echo   IAPLAY STUDIO - Instalador Automatizado (NVIDIA / AMD / CPU)
+echo   IAPLAY STUDIO - Instalador Automatizado (Versao Standalone)
 echo ====================================================================
 echo.
-echo Escolha o modo de instalacao desejado:
-echo.
-echo   [1] MODO COMPLETO (Recomendado para placas NVIDIA ou AMD Radeon)
-echo       Instala o Criador de Letras/Prompts + Estudio Musical YuE2 Local
-echo       e Transcricao SheetSage2 (Download de ~6 GB de modelos neurais).
-echo.
-echo   [2] MODO LEVE / RAPIDO (Apenas Criador de Letras e Prompts)
-echo       Instala apenas o estudio de composicao e estruturacao de prompts
-echo       para Suno, Udio e Mureka. Instalacao super rapida sem baixar 6 GB!
-echo       (Voce podera baixar o motor musical YuE2 depois quando quiser).
-echo.
-set "INSTALL_MODE=full"
-set /p "MODE_CHOICE=Digite 1 para Modo Completo ou 2 para Modo Leve [Padrao=1]: "
-if "%MODE_CHOICE%"=="2" set "INSTALL_MODE=lite"
 
 set "SCRIPT_DIR=%~dp0"
 cd /d "%SCRIPT_DIR%"
-echo %INSTALL_MODE%> "%SCRIPT_DIR%.iaplay_mode"
 
-echo.
-if "%INSTALL_MODE%"=="lite" (
-    echo [MODO SELECIONADO] Modo Leve / Rapido ^(Apenas Prompts e Letras^)
-) else (
-    echo [MODO SELECIONADO] Modo Completo ^(Prompts + Estudio Musical YuE2 ~6 GB^)
+REM Garante pastas locais
+if not exist "%SCRIPT_DIR%ckpts" mkdir "%SCRIPT_DIR%ckpts"
+if not exist "%SCRIPT_DIR%outputs" mkdir "%SCRIPT_DIR%outputs"
+if not exist "%SCRIPT_DIR%uploads" mkdir "%SCRIPT_DIR%uploads"
+if exist "%SCRIPT_DIR%engine" (
+    if not exist "%SCRIPT_DIR%engine\ckpts" (
+        cmd /c mklink /J "%SCRIPT_DIR%engine\ckpts" "%SCRIPT_DIR%ckpts" >nul 2>&1
+    )
 )
-echo.
 
 REM 1. Verifica instalacao do Node.js
 where node >nul 2>&1
@@ -70,18 +55,11 @@ REM 3. Cria ambiente virtual Python (env) se nao existir
 if exist "%SCRIPT_DIR%env\Scripts\python.exe" goto :ENV_JA_EXISTE
 echo.
 echo [1/4] Criando ambiente virtual Python dedicado 'env'...
-where uv >nul 2>&1
-if not errorlevel 1 goto :CREATE_ENV_UV
 python -m venv "%SCRIPT_DIR%env"
-goto :ENV_CRIADO
-
-:CREATE_ENV_UV
-uv venv "%SCRIPT_DIR%env" --python 3.11 --seed --native-tls 2>nul
-if exist "%SCRIPT_DIR%env\Scripts\python.exe" goto :ENV_CRIADO
-uv venv "%SCRIPT_DIR%env" --seed --native-tls 2>nul
-if exist "%SCRIPT_DIR%env\Scripts\python.exe" goto :ENV_CRIADO
-python -m venv "%SCRIPT_DIR%env"
-:ENV_CRIADO
+if not exist "%SCRIPT_DIR%env\Scripts\python.exe" (
+    where uv >nul 2>&1
+    if not errorlevel 1 uv venv "%SCRIPT_DIR%env" --seed --native-tls 2>nul
+)
 goto :ENV_CHECK_OK
 
 :ENV_JA_EXISTE
@@ -90,44 +68,28 @@ echo [OK] Ambiente virtual 'env' ja existe.
 
 set "PYTHON_EXE=%SCRIPT_DIR%env\Scripts\python.exe"
 
-REM Se Modo Leve, instala apenas dependencias leves e pula PyTorch/Pesos 6GB
-if "%INSTALL_MODE%"=="lite" goto :INSTALAR_MODO_LEVE
-
-REM 4. Modo Completo: Detecta GPU (NVIDIA CUDA, AMD Radeon DirectML ou CPU)
+REM 4. Instala PyTorch adequado (NVIDIA CUDA ou CPU)
 echo.
-echo [2/4] Detectando placa de video (NVIDIA / AMD Radeon / CPU)...
+echo [2/4] Verificando e instalando PyTorch...
 where nvidia-smi >nul 2>&1
-if not errorlevel 1 goto :INSTALAR_PYTORCH_NVIDIA
+if errorlevel 1 goto :INSTALAR_PYTORCH_CPU
 
-REM Verifica se ha placa AMD Radeon via PowerShell CIM
-powershell -NoProfile -Command "$g = Get-CimInstance Win32_VideoController | Select-Object -ExpandProperty Name; if ($g -match 'AMD|Radeon') { exit 0 } else { exit 1 }" >nul 2>&1
-if not errorlevel 1 goto :INSTALAR_PYTORCH_AMD
-goto :INSTALAR_PYTORCH_CPU
-
-:INSTALAR_PYTORCH_NVIDIA
-echo [GPU] Placa NVIDIA detectada! Instalando PyTorch com aceleracao CUDA...
+echo Detectada placa de video NVIDIA. Instalando PyTorch com aceleracao CUDA...
 where uv >nul 2>&1
 if not errorlevel 1 uv --native-tls pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124 --python "%PYTHON_EXE%"
 if errorlevel 1 "%PYTHON_EXE%" -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
 goto :PYTORCH_OK
 
-:INSTALAR_PYTORCH_AMD
-echo [GPU] Placa AMD Radeon detectada! Instalando PyTorch com aceleracao DirectML...
-where uv >nul 2>&1
-if not errorlevel 1 uv --native-tls pip install torch torch-directml torchvision torchaudio numpy==1.26.4 --python "%PYTHON_EXE%"
-if errorlevel 1 "%PYTHON_EXE%" -m pip install torch torch-directml torchvision torchaudio numpy==1.26.4
-goto :PYTORCH_OK
-
 :INSTALAR_PYTORCH_CPU
-echo [CPU] Placa dedicada NVIDIA/AMD nao detectada. Instalando PyTorch CPU...
+echo Placa NVIDIA nao detectada. Instalando PyTorch CPU...
 where uv >nul 2>&1
 if not errorlevel 1 uv --native-tls pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu --python "%PYTHON_EXE%"
 if errorlevel 1 "%PYTHON_EXE%" -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
 :PYTORCH_OK
 
-REM 5. Instala pacotes completos do backend (requirements.txt)
+REM 5. Instala pacotes do backend (requirements.txt)
 echo.
-echo [3/4] Instalando dependencias completas do servidor de IA...
+echo [3/4] Instalando dependencias do servidor de IA...
 where uv >nul 2>&1
 if not errorlevel 1 uv --native-tls pip install setuptools wheel opencv-python-headless pillow -r "%SCRIPT_DIR%server\requirements.txt" --python "%PYTHON_EXE%"
 if errorlevel 1 "%PYTHON_EXE%" -m pip install setuptools wheel opencv-python-headless pillow -r "%SCRIPT_DIR%server\requirements.txt"
@@ -137,35 +99,24 @@ echo.
 echo [4/4] Instalando dependencias da interface web (Node.js)...
 call npm install
 
-REM 7. Download dos pesos neurais YuE2
+REM 7. Modelos neurais YuE2 3B & SheetSage2
 echo.
 echo ====================================================================
-echo   Verificando e baixando pesos neurais YuE2 e SheetSage2 (~6 GB)
+echo   Modelos Neurais YuE2 3B & SheetSage2 (~6 GB)
 echo ====================================================================
-"%PYTHON_EXE%" "%SCRIPT_DIR%server\download_models.py"
-goto :FIM_SUCESSO
-
-:INSTALAR_MODO_LEVE
+echo Voce pode baixar os modelos neurais agora ou diretamente pela
+echo interface grafica na hora de gerar a musica pela primeira vez!
 echo.
-echo [2/3] Instalando servidor leve do IAPLAY (sem baixar modelos de 6 GB)...
-where uv >nul 2>&1
-if not errorlevel 1 uv --native-tls pip install setuptools wheel fastapi uvicorn pydantic soundfile numpy==1.26.4 requests huggingface_hub packaging psutil --python "%PYTHON_EXE%"
-if errorlevel 1 "%PYTHON_EXE%" -m pip install setuptools wheel fastapi uvicorn pydantic soundfile numpy==1.26.4 requests huggingface_hub packaging psutil
+set /p BAIXAR_AGORA="Deseja baixar os modelos agora? (S/N) [Padrao: N]: "
+if /i "%BAIXAR_AGORA%"=="S" (
+    "%PYTHON_EXE%" "%SCRIPT_DIR%server\download_models.py"
+) else (
+    echo [INFO] Download pulado. Voce podera baixar direto pelo painel do estudio!
+)
 
-echo.
-echo [3/3] Instalando dependencias da interface web (Node.js)...
-call npm install
-
-:FIM_SUCESSO
 echo.
 echo ====================================================================
 echo   Instalacao do IAPLAY Studio concluida com sucesso!
-if "%INSTALL_MODE%"=="lite" (
-    echo   Modo instalado: MODO LEVE ^(Criador de Letras e Prompts^)
-    echo   Obs: Voce pode baixar o Estudio Musical YuE2 depois pela interface!
-) else (
-    echo   Modo instalado: MODO COMPLETO ^(Prompts + Estudio Musical YuE2^)
-)
 echo   Para iniciar a aplicacao a qualquer momento, execute: iniciar.bat
 echo ====================================================================
 echo.
