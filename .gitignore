@@ -59,3 +59,18 @@ Thumbs.db
 IaPlay-compositor-musical-sem-pinokio/
 .installed
 .iaplay_mode
+
+# Artefatos de build do TypeScript
+*.tsbuildinfo
+
+# Estado de configuracao salvo em runtime (contem chaves privadas)
+engine/settings/
+
+# Instrucoes de agentes de IA (copias identicas, nao fazem parte do app)
+.clinerules
+.cursorrules
+.windsurfrules
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+QWEN.md

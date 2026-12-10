@@ -2164,7 +2164,12 @@ DEFAULT_LORA_ROOT = "loras"
 def register_family_lora_args(parser, lora_root):
     registered_families = set()
     for path in family_handlers:
-        handler = importlib.import_module(path).family_handler
+        # As familias de video/imagem foram removidas do IAPLAY: pular as que
+        # nao existem em vez de derrubar o startup inteiro.
+        try:
+            handler = importlib.import_module(path).family_handler
+        except Exception:
+            continue
         family_name = handler.query_model_family()
         family_key = family_name or path
         if family_key in registered_families:
@@ -2820,10 +2825,13 @@ _normalize_profile_defaults(server_config)
 _normalize_output_paths(server_config)
 lm_decoder_engine = server_config.get("lm_decoder_engine", "")
 
-from preprocessing.matanyone.utils.model_assets import migrate_matanyone_install, query_matanyone_download_def
-migration_note = migrate_matanyone_install(server_config)
-if migration_note:
-    print(migration_note)
+try:
+    from preprocessing.matanyone.utils.model_assets import migrate_matanyone_install, query_matanyone_download_def
+    migration_note = migrate_matanyone_install(server_config)
+    if migration_note:
+        print(migration_note)
+except Exception:
+    pass
 
 #   Deprecated models
 for path in  ["wan2.1_Vace_1.3B_preview_bf16.safetensors", "sky_reels2_diffusion_forcing_1.3B_bf16.safetensors","sky_reels2_diffusion_forcing_720p_14B_bf16.safetensors",
@@ -2854,7 +2862,10 @@ model_signatures = {"t2v": "text2video_14B", "t2v_1.3B" : "text2video_1.3B",   "
 def map_family_handlers(family_handlers):
     base_types_handlers, families_infos, models_eqv_map, models_comp_map = {}, {"unknown": (100, "Unknown")}, {}, {}
     for path in family_handlers:
-        handler = importlib.import_module(path).family_handler
+        try:
+            handler = importlib.import_module(path).family_handler
+        except Exception:
+            continue
         for model_type in handler.query_supported_types():
             if model_type in base_types_handlers:
                 prev = base_types_handlers[model_type].__name__
@@ -7086,13 +7097,54 @@ def _audio_waveform_sample_count(waveform):
 
 
 def get_audio_file_sample_rate(audio_path):
-    import ffmpeg
+    source = os.fspath(audio_path)
+    # ffmpeg-python e opcional. Quando o pacote nao esta instalado, o modo
+    # Cover falhava com "No module named 'ffmpeg'" mesmo com o gerador
+    # funcionando. Tentamos, por ordem, o pacote Python, o ffprobe do sistema
+    # e por fim soundfile.
+    try:
+        import ffmpeg
 
-    probe = ffmpeg.probe(os.fspath(audio_path))
-    audio_stream = next((stream for stream in probe["streams"] if stream.get("codec_type") == "audio"), None)
-    if audio_stream is None or not audio_stream.get("sample_rate"):
-        raise ValueError(f"Unable to read audio sample rate from {audio_path}")
-    return int(audio_stream["sample_rate"])
+        probe = ffmpeg.probe(source)
+        audio_stream = next((stream for stream in probe["streams"] if stream.get("codec_type") == "audio"), None)
+        if audio_stream is not None and audio_stream.get("sample_rate"):
+            return int(audio_stream["sample_rate"])
+    except ImportError:
+        pass
+    except Exception:
+        pass
+
+    ffprobe = shutil.which("ffprobe")
+    if ffprobe is None:
+        ffmpeg_exe = shutil.which("ffmpeg")
+        if ffmpeg_exe:
+            candidate = os.path.join(os.path.dirname(ffmpeg_exe), "ffprobe.exe" if os.name == "nt" else "ffprobe")
+            if os.path.isfile(candidate):
+                ffprobe = candidate
+    if ffprobe:
+        try:
+            import subprocess
+
+            result = subprocess.run(
+                [ffprobe, "-v", "error", "-select_streams", "a:0",
+                 "-show_entries", "stream=sample_rate", "-of", "default=nw=1:nk=1", source],
+                capture_output=True, text=True, timeout=120, check=False,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+            lines = [line.strip() for line in (result.stdout or "").splitlines() if line.strip()]
+            if result.returncode == 0 and lines:
+                return int(float(lines[0]))
+        except Exception:
+            pass
+
+    try:
+        import soundfile as sf
+
+        return int(sf.info(source).samplerate)
+    except Exception:
+        pass
+
+    raise ValueError(f"Unable to read audio sample rate from {audio_path}")
 
 
 def resolve_mux_audio_sampling_rate(default_rate, source_audio_metadata=None, audio_paths=None):

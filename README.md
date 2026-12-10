@@ -43,6 +43,34 @@ O **IAPLAY Studio Standalone** é uma estação de trabalho de áudio (DAW assis
 
 ---
 
+## 🚀 Novidades da Versão 3.6.0 (10/12/2026)
+
+Esta versão sincroniza o aplicativo com a versão standalone: o motor passou a carregar com um ambiente limpo e o modo Cover voltou a funcionar.
+
+### 🎯 Correções que impediam o aplicativo de abrir ou gerar
+
+- 🎤 **Modo Cover / Áudio de Referência funcionando:**
+  - O Cover falhava com `No module named 'ffmpeg'`. A dependência `ffmpeg-python` não estava declarada e a leitura do áudio de referência agora tem três níveis: pacote Python → `ffprobe` do sistema → `soundfile`.
+- 🧩 **Motor volta a carregar em instalação limpa:**
+  - `imageio`, `decord`, `ffmpeg` e `rembg` eram importados como obrigatórios em `shared/utils/utils.py`, embora só sirvam a recursos de vídeo/imagem. Agora são opcionais, como na versão standalone.
+  - O import de `preprocessing.matanyone` (que exigia `omegaconf`) passou a ser tolerante a falhas.
+  - O carregamento das famílias de modelo não derruba mais o startup quando um handler não existe.
+- 📌 **Versões fixadas que quebravam o startup:**
+  - `fastapi<0.163` e `opentelemetry-api<1.46` — as versões mais novas causam `TypeError: get_logger() takes 1 positional argument but 3 were given`.
+  - `mmgp==3.7.12` — o `engine/wgp.py` aborta em qualquer outra versão, e `mmgp>=3.7.0` instalava a 3.8.x.
+  - Adicionados `GitPython` e `xxhash`, exigidos no import do motor e na geração semântica.
+- 🧵 **Uma geração por vez (fila):** duas gerações simultâneas corrompiam os tensores (`Expected all tensors to be on the same device`). Os jobs agora rodam em sequência.
+
+### 🧹 Repositório mais leve e seguro
+
+- 📦 **Menos 894 arquivos:** removidas as famílias de modelos de vídeo e imagem herdadas do Wan2GP e as famílias TTS não utilizadas. O motor agora contém apenas o necessário para o **YuE2 3B** e o **SheetSage2**.
+- 🗑️ **Removida a pasta `pinokio/`**, que era uma cópia duplicada do aplicativo (110 arquivos) e não era referenciada por nenhum launcher.
+- 🙈 **Fora do controle de versão:** `engine/settings/` (continha uma chave privada VAPID e a configuração pessoal de cada usuário), `*.tsbuildinfo` e as sete cópias idênticas de instruções de agentes de IA (`.clinerules`, `.cursorrules`, `.windsurfrules`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `QWEN.md`).
+
+> **Validado com geração real:** Cover completo a partir de um MP3 de referência — transcrição SheetSage2/MERT2 → partitura ABC → síntese YuE2 → **WAV 12 s, 48 kHz estéreo** salvo em `outputs/`.
+
+---
+
 ## 🚀 Novidades da Versão 3.5.1 (30/10/2026)
 
 - ⚡ **Estabilidade e Performance Aprimoradas:**

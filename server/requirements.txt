@@ -1,5 +1,13 @@
 # IAPLAY Studio - Dependências Python para Backend e Motor YuE2
-fastapi>=0.110.0
+# FastAPI 0.163+ quebra o startup com "TypeError: get_logger() takes 1
+# positional argument but 3 were given" (erro interno do modulo de telemetria).
+# A faixa abaixo mantem a versao validada do aplicativo.
+fastapi>=0.110.0,<0.163
+
+# O FastAPI 0.162 usa a API de logs do OpenTelemetry. A 1.46 mudou a assinatura
+# de get_logger e o startup quebra com "TypeError: get_logger() takes 1
+# positional argument but 3 positional arguments were given".
+opentelemetry-api<1.46
 uvicorn>=0.28.0
 python-multipart>=0.0.9
 huggingface_hub>=0.23.0
@@ -13,7 +21,10 @@ einops>=0.8.0
 scipy>=1.12.0
 numpy>=1.26.0,<3.0.0
 tiktoken>=0.7.0
-mmgp>=3.7.0
+# mmgp precisa ser EXATAMENTE 3.7.12: o engine/wgp.py aborta o startup em
+# qualquer outra versao ("Incorrect version of mmgp"). Com ">=3.7.0" o pip
+# instalava 3.8.x e o aplicativo nao abria.
+mmgp==3.7.12
 pydantic>=2.0.0
 requests>=2.31.0
 gradio>=5.0.0
@@ -22,6 +33,25 @@ mutagen>=1.47.0
 pretty_midi>=0.2.10
 mido>=1.3.0
 mir_eval>=0.8.0
+importlib_resources>=6.5.2
 torchvision>=0.17.0
 torchaudio
+
+# Decodificacao de audio (Cover / SheetSage2 / leitura do audio de referencia)
+# Sem estes pacotes o modo Cover falha com "No module named 'ffmpeg'" ou
+# "No module named 'imageio_ffmpeg'", mesmo com o gerador YuE2 funcionando.
+ffmpeg-python>=0.2.0
+imageio>=2.31.0
+imageio-ffmpeg>=0.4.9
+
+# Usados no import de shared/utils/audio_video.py (carregado pelo wgp.py no startup)
+opencv-python-headless>=4.9.0
+Pillow>=10.0.0
+
+# Importado no nivel do modulo por shared/utils/plugins.py (carregado no startup)
+GitPython>=3.1.40
+
+# Usado pelo motor nano-vllm (block_manager.py) na geracao semantica do YuE2.
+# Sem ele a geracao falha com "nano-vllm is not available for vllm engine".
+xxhash>=3.0.0
 

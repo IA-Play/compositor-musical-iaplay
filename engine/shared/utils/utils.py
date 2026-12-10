@@ -6,14 +6,32 @@ import torchvision.transforms.functional as TF
 import torch.nn.functional as F
 import cv2
 import tempfile
-import imageio
+try:
+    import imageio
+except Exception:
+    imageio = None
 import torch
-import decord
+# decord, ffmpeg e rembg sao OPCIONAIS. Sao usados apenas por recursos de
+# video/imagem que o IAPLAY Studio nao utiliza. Deixa-los obrigatorios fazia
+# o motor inteiro falhar no import em uma instalacao limpa, mesmo com a
+# geracao musical funcionando (ver a versao standalone, que ja os tornou
+# opcionais).
+try:
+    import decord
+except Exception:
+    decord = None
 from PIL import Image
 import numpy as np
-from rembg import remove, new_session
+try:
+    from rembg import remove, new_session
+except Exception:
+    remove = None
+    new_session = None
 import random
-import ffmpeg
+try:
+    import ffmpeg
+except Exception:
+    ffmpeg = None
 import os
 import tempfile
 import subprocess
